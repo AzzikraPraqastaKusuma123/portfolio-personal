@@ -20,20 +20,28 @@
     <!-- Box Icons -->
     <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
 
-    <!-- PDF.js for certificate preview -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="logo-praqasta.png">
     <link rel="apple-touch-icon" href="logo-praqasta.png">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="assets/css/styles.css?v=6">
+    <link rel="stylesheet" href="assets/css/styles.css?v=30">
 
     <title>Azzikra Praqasta Kusuma | Portfolio</title>
 </head>
 
 <body>
+    <!-- ===== PAGE LOADER ===== -->
+    <div class="page-loader" id="pageLoader" aria-hidden="true">
+        <div class="loader-ambient" id="loaderAmbient" aria-hidden="true"></div>
+        <div class="loader-mist" id="loaderMist" aria-hidden="true"></div>
+        <svg class="loader-echo" id="loaderEcho" viewBox="0 0 527 473" aria-hidden="true">
+            <path id="loaderEchoPath" d="M 44.50 425.64 L 44.07 423.50 C 48.85 413.17, 55.34 402.75, 61.92 393.50 C 78.77 368.01, 101.33 346.77, 125.50 328.32 L 153.50 309.36 L 188.50 289.47 L 223.50 272.29 L 243.50 262.93 L 244.53 261.50 C 243.38 256.14, 239.65 249.88, 236.50 245.28 L 233.50 245.19 L 224.37 249.50 L 222.28 249.50 L 222.61 247.50 L 231.86 231.50 L 239.50 218.12 L 247.74 203.50 C 249.51 199.63, 251.51 196.03, 254.50 193.19 C 257.84 196.64, 259.98 201.14, 262.30 205.50 L 284.50 243.30 C 291.55 241.40, 300.26 236.26, 306.50 232.20 L 328.50 217.48 C 342.22 207.40, 363.64 189.81, 359.14 170.50 C 357.99 165.07, 354.95 160.16, 350.50 156.82 C 341.14 149.61, 322.76 146.58, 311.28 147.50 L 311.50 150.40 L 322.22 169.50 C 325.64 174.90, 330.33 181.25, 331.12 187.50 C 328.84 191.62, 325.31 194.35, 321.50 197.18 C 314.71 202.93, 306.49 208.97, 298.50 212.85 L 294.50 212.95 C 290.49 208.72, 287.68 202.70, 284.89 197.50 L 265.27 163.50 L 257.10 148.50 L 255.50 147.20 L 187.50 265.90 L 140.50 293.41 L 116.50 309.39 L 108.76 315.50 L 106.50 315.86 C 107.71 309.95, 112.57 302.95, 115.77 297.50 L 130.86 271.50 L 167.65 207.50 L 255.50 53.59 C 259.48 57.90, 262.39 64.17, 265.26 69.50 L 289.50 111.11 L 318.50 112.24 L 347.50 117.09 L 370.50 125.28 C 403.61 143.59, 417.08 171.05, 399.82 207.50 C 392.71 220.44, 384.45 229.95, 374.24 240.50 C 361.26 252.65, 347.64 262.32, 332.50 271.54 L 321.50 277.75 L 309.50 283.98 L 308.06 285.50 L 348.50 357.61 L 346.50 358.87 L 317.50 355.02 C 309.16 353.84, 299.17 352.04, 291.50 348.74 L 266.50 304.80 C 257.89 306.56, 247.53 312.63, 239.50 316.69 L 226.50 322.91 L 214.50 328.76 L 212.99 330.50 C 218.25 336.65, 226.55 342.17, 233.50 346.37 C 269.71 371.03, 317.21 380.12, 360.50 380.01 L 384.50 379.41 L 387.28 378.50 L 350.80 313.50 L 340.16 294.50 L 339.90 291.50 L 376.50 266.11 C 379.85 269.68, 381.87 274.13, 384.33 278.50 L 396.30 299.50 L 429.10 356.50 L 452.07 396.50 L 462.42 414.50 L 467.50 422.96 L 467.85 425.50 L 395.50 426.15 L 338.50 425.72 C 317.05 423.53, 297.50 420.16, 276.50 415.74 C 254.00 408.39, 235.26 401.16, 214.50 389.56 L 186.50 369.95 L 169.50 355.47 C 163.16 357.67, 155.95 363.50, 150.50 367.80 C 136.16 378.42, 123.47 390.71, 112.16 404.50 L 103.39 416.50 C 101.54 419.98, 99.42 423.24, 96.50 425.83 L 44.50 425.64 Z" fill="#ff3b2f"/>
+        </svg>
+        <canvas class="loader-canvas" id="loaderCanvas" aria-hidden="true"></canvas>
+    </div>
+    <script src="assets/js/loader.js?v=31"></script>
+
     <!-- ===== SCROLL PROGRESS ===== -->
     <div class="scroll-progress" id="scroll-progress"></div>
 
@@ -166,6 +174,12 @@
                 </div>
                 <div class="hero__image">
                     <div class="hero__image-wrapper">
+                        <!-- Subtle orbital track behind portal -->
+                        <div class="hero__orbit-track" aria-hidden="true">
+                            <span class="hero__orbit-node hero__orbit-node--a"></span>
+                            <span class="hero__orbit-node hero__orbit-node--b"></span>
+                        </div>
+
                         <!-- Circle base (backdrop) -->
                         <div class="hero__circle"></div>
                         
@@ -173,11 +187,11 @@
                         <div class="hero__character-group">
                             <!-- Inner image (perfectly cropped to the circle bottom) -->
                             <div class="hero__circle-crop">
-                                <img src="assets/img/perfil.png" alt="Azzikra Praqasta" class="hero__img hero__img--inner">
+                                <img src="assets/img/profil.png?v=14" alt="Azzikra Praqasta" class="hero__img hero__img--inner">
                             </div>
 
                             <!-- Outer image (overlaps flawlessly, top half pops out freely) -->
-                            <img src="assets/img/perfil.png" alt="Azzikra Praqasta" class="hero__img hero__img--outer">
+                            <img src="assets/img/profil.png?v=14" alt="Azzikra Praqasta" class="hero__img hero__img--outer">
                         </div>
 
                         <!-- Floating Skill Badges -->
@@ -198,7 +212,15 @@
                                 <i class='bx bx-infinite'></i> DevOps
                             </span>
                         </div>
+
+                        <!-- Animated virtual hover cursor (purely visual, no click) -->
+                        <div class="hero__demo-cursor" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4.5 2.5L19.5 12.2L12.7 13.7L9.2 20.5L4.5 2.5Z" fill="#FFFFFF" stroke="#0B0C14" stroke-width="1.8" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
                     </div>
+                </div>
             </div>
             <div class="hero__scroll">
                 <a href="#about" class="scroll-indicator">
@@ -295,7 +317,7 @@
 
                 <!-- Infinite Marquee Carousel -->
                 <div class="marquee-wrapper">
-                    <!-- Row 1: Scrolls Left — Languages & Frameworks -->
+                    <!-- Row 1: Scrolls Left â€”Â Languages & Frameworks -->
                     <div class="marquee-row" data-direction="left">
                         <div class="marquee-track">
                             <!-- Original set -->
@@ -383,7 +405,7 @@
                         </div>
                     </div>
 
-                    <!-- Row 2: Scrolls Right — Tools & Databases -->
+                    <!-- Row 2: Scrolls Right â€”Â Tools & Databases -->
                     <div class="marquee-row" data-direction="right">
                         <div class="marquee-track">
                             <!-- Original set -->
@@ -565,7 +587,7 @@
                     <span>Top Projects</span>
                 </div>
                 <div class="top-projects">
-                    <!-- Top Project 1 — Konsultasi Hukum (FEATURED) -->
+                    <!-- Top Project 1 â€” Konsultasi Hukum (FEATURED) -->
                     <div class="top-card top-card--featured" data-category="fullstack">
                         <span class="top-card__number">01</span>
                         <div class="top-card__img">
@@ -578,7 +600,7 @@
                         <div class="top-card__body">
                             <div class="top-card__tags">
                                 <span class="top-card__cat">Full Stack</span>
-                                <span class="top-card__award">🏆 Juara 2 PHKM 2025</span>
+                                <span class="top-card__award">ðŸ† Juara 2 PHKM 2025</span>
                             </div>
                             <h3 class="top-card__title" data-i18n="project_1_title">Platform Web Konsultasi Cerdas
                                 Hukum</h3>
@@ -609,7 +631,7 @@
                         </div>
                     </div>
 
-                    <!-- Top Project 2 — Manajemen IP -->
+                    <!-- Top Project 2 â€” Manajemen IP -->
                     <div class="top-card" data-category="backend">
                         <span class="top-card__number">02</span>
                         <div class="top-card__img">
@@ -646,7 +668,7 @@
                         </div>
                     </div>
 
-                    <!-- Top Project 3 — Sales Monitoring -->
+                    <!-- Top Project 3 â€” Sales Monitoring -->
                     <div class="top-card" data-category="fullstack">
                         <span class="top-card__number">03</span>
                         <div class="top-card__img">
@@ -683,35 +705,28 @@
                         </div>
                     </div>
 
-                    <!-- Top Project 4 — PadiGuard -->
+                    <!-- Top Project 4 - CRM & Company Profile IT Support Jabodetabek -->
                     <div class="top-card" data-category="fullstack">
                         <span class="top-card__number">04</span>
                         <div class="top-card__img">
-                            <img loading="lazy" src="assets/img/project/11.png"
-                                alt="Deteksi Otomatis Penyakit Daun Padi">
-                            <div class="top-card__badge"><i class='bx bx-leaf'></i> AI + Full Stack</div>
-                            <div class="top-card__status top-card__status--ai"><i class='bx bx-brain'></i> AI
-                                Powered</div>
+                            <img loading="lazy" src="assets/img/project/16.png"
+                                alt="Website CRM dan Company Profile PT Info Tech Support Jabodetabek">
+                            <div class="top-card__badge top-card__badge--alt"><i class='bx bx-code-alt'></i> Laravel + PHP</div>
+                            <div class="top-card__status top-card__status--demo"><i class='bx bx-server'></i>
+                                Production</div>
                         </div>
                         <div class="top-card__body">
                             <div class="top-card__tags">
                                 <span class="top-card__cat">Full Stack</span>
-                                <span class="top-card__award">🤖 Machine Learning</span>
+                                <span class="top-card__award"><i class='bx bx-buildings'></i> CRM &amp; Company Profile</span>
                             </div>
-                            <h3 class="top-card__title">Deteksi Otomatis Penyakit Daun Padi (PadiGuard)</h3>
-                            <p class="top-card__desc" data-i18n="project_padi_desc">Aplikasi web full-stack untuk
-                                deteksi otomatis penyakit daun padi menggunakan deep learning ResNet50v2 dan Google
-                                Gemini API.</p>
-                            <div class="top-card__details" data-i18n="project_padi_details">Membangun sistem deteksi
-                                penyakit tanaman end-to-end dengan Node.js, Express.js, React.js, dan MySQL.
-                                Mengintegrasikan model ONNX ResNet50v2 untuk klasifikasi gambar, Google Gemini API
-                                untuk rekomendasi dan informasi dinamis, fitur kamera real-time (depan/belakang),
-                                unggah gambar dengan drag-and-drop, autentikasi JWT, serta dashboard admin untuk
-                                manajemen pengguna dan data penyakit.</div>
+                            <h3 class="top-card__title" data-i18n="project_itsj_crm_title">Website CRM &amp; Company Profile PT Info Tech Support</h3>
+                            <p class="top-card__desc" data-i18n="project_itsj_crm_desc">Aplikasi website CRM dan company profile PT Info Tech Support Jabodetabek berbasis Laravel PHP untuk manajemen klien, layanan IT terintegrasi, dan dashboard monitoring real-time.</p>
+                            <div class="top-card__details" data-i18n="project_itsj_crm_details">Mengembangkan platform web company profile sekaligus sistem CRM (Customer Relationship Management) untuk PT Info Tech Support Jabodetabek menggunakan Laravel dan PHP. Fitur mencakup profil perusahaan &amp; katalog layanan IT, manajemen data klien dan proyek, modul review sistem pelanggan, dashboard monitoring real-time, integrasi database MySQL, serta antarmuka responsif multi-perangkat (web &amp; mobile).</div>
                             <div class="top-card__tech">
-                                <span data-cat="backend">Node.js</span><span data-cat="frontend">React.js</span><span
-                                    data-cat="database">MySQL</span><span data-cat="ai">ONNX</span><span
-                                    data-cat="ai">ResNet50v2</span><span data-cat="ai">Gemini API</span>
+                                <span data-cat="backend">Laravel</span><span data-cat="backend">PHP</span><span
+                                    data-cat="database">MySQL</span><span data-cat="frontend">JavaScript</span><span
+                                    data-cat="backend">CRM</span><span data-cat="frontend">Responsive UI</span>
                             </div>
                             <button class="top-card__toggle" data-i18n-toggle="read_more">
                                 <span>Selengkapnya</span>
@@ -726,7 +741,7 @@
                     <div class="carousel-header">
                         <div class="carousel-header__left">
                             <h3 class="carousel-header__title" data-i18n="other_projects_title">Proyek Lainnya</h3>
-                            <span class="carousel-header__count">11 Projects</span>
+                            <span class="carousel-header__count">12 Projects</span>
                         </div>
                         <div class="carousel-nav">
                             <button class="carousel-btn carousel-btn--prev" id="carousel-prev" aria-label="Previous">
@@ -762,7 +777,21 @@
 
                     <div class="carousel-track-wrapper">
                         <div class="carousel-track" id="carousel-track">
-                            <!-- Card 03 â€” OOP -->
+                            <!-- PadiGuard -->
+                            <div class="carousel-card" data-category="fullstack ai">
+                                <div class="carousel-card__img">
+                                    <img loading="lazy" src="assets/img/project/11.png" alt="Deteksi Otomatis Penyakit Daun Padi (PadiGuard)">
+                                    <span class="carousel-card__cat">AI + Full Stack</span>
+                                </div>
+                                <div class="carousel-card__body">
+                                    <h4 class="carousel-card__title" data-i18n="project_padi_title">Deteksi Otomatis Penyakit Daun Padi (PadiGuard)</h4>
+                                    <p class="carousel-card__desc" data-i18n="project_padi_desc">Aplikasi web full-stack untuk deteksi otomatis penyakit daun padi menggunakan deep learning ResNet50v2 dan Google Gemini API.</p>
+                                    <div class="carousel-card__tech">
+                                        <span>Node.js</span><span>React.js</span><span>MySQL</span><span>ONNX</span><span>ResNet50v2</span><span>Gemini API</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Card 03 Ã¢â‚¬â€ OOP -->
                             <div class="carousel-card" data-category="fullstack">
                                 <div class="carousel-card__img">
                                     <img loading="lazy" src="assets/img/project/1.png" alt="OOP Assignment">
@@ -781,7 +810,7 @@
                                 </div>
                             </div>
 
-                            <!-- Card 04 â€” Mobile -->
+                            <!-- Card 04 Ã¢â‚¬â€ Mobile -->
                             <div class="carousel-card" data-category="mobile">
                                 <div class="carousel-card__img">
                                     <img loading="lazy" src="assets/img/project/2.png" alt="Mobile Programming">
@@ -799,7 +828,7 @@
                                 </div>
                             </div>
 
-                            <!-- Card 05 â€” E-Commerce -->
+                            <!-- Card 05 Ã¢â‚¬â€ E-Commerce -->
                             <div class="carousel-card" data-category="fullstack">
                                 <div class="carousel-card__img">
                                     <img loading="lazy" src="assets/img/project/3.png" alt="E-Commerce Website">
@@ -815,7 +844,7 @@
                                 </div>
                             </div>
 
-                            <!-- Card 06 â€” Hydroponic -->
+                            <!-- Card 06 Ã¢â‚¬â€ Hydroponic -->
                             <div class="carousel-card" data-category="iot">
                                 <div class="carousel-card__img">
                                     <img loading="lazy" src="assets/img/project/4.png" alt="Hydroponic Monitoring">
@@ -833,7 +862,7 @@
                                 </div>
                             </div>
 
-                            <!-- Card 07 â€” Financial -->
+                            <!-- Card 07 Ã¢â‚¬â€ Financial -->
                             <div class="carousel-card" data-category="fullstack">
                                 <div class="carousel-card__img">
                                     <img loading="lazy" src="assets/img/project/5.png" alt="Financial Management">
@@ -850,7 +879,7 @@
                                 </div>
                             </div>
 
-                            <!-- Card 08 â€” Streetwear -->
+                            <!-- Card 08 Ã¢â‚¬â€ Streetwear -->
                             <div class="carousel-card" data-category="uiux">
                                 <div class="carousel-card__img">
                                     <img loading="lazy" src="assets/img/project/6.png" alt="Streetwear UI/UX">
@@ -867,7 +896,7 @@
                                 </div>
                             </div>
 
-                            <!-- Card 09 â€” Hospital -->
+                            <!-- Card 09 Ã¢â‚¬â€ Hospital -->
                             <div class="carousel-card" data-category="uiux">
                                 <div class="carousel-card__img">
                                     <img loading="lazy" src="assets/img/project/7.png" alt="Hospital Referral UI/UX">
@@ -884,7 +913,7 @@
                                 </div>
                             </div>
 
-                            <!-- Card 10 â€” Game Top-Up -->
+                            <!-- Card 10 Ã¢â‚¬â€ Game Top-Up -->
                             <div class="carousel-card" data-category="uiux">
                                 <div class="carousel-card__img">
                                     <img loading="lazy" src="assets/img/project/8.png" alt="Game Top-Up UI/UX">
@@ -901,7 +930,7 @@
                                 </div>
                             </div>
 
-                            <!-- Card 11 â€” Coffee Shop -->
+                            <!-- Card 11 Ã¢â‚¬â€ Coffee Shop -->
                             <div class="carousel-card" data-category="fullstack">
                                 <div class="carousel-card__img">
                                     <img loading="lazy" src="assets/img/project/9.png" alt="Coffee Shop">
@@ -918,14 +947,14 @@
                                 </div>
                             </div>
 
-                            <!-- Card 12 — MentalBoost -->
+                            <!-- Card 12 â€” MentalBoost -->
                             <div class="carousel-card" data-category="fullstack">
                                 <div class="carousel-card__img">
                                     <img loading="lazy" src="assets/img/project/14.png" alt="MentalBoost">
                                     <span class="carousel-card__cat">Full Stack</span>
                                 </div>
                                 <div class="carousel-card__body">
-                                    <h4 class="carousel-card__title">MentalBoost – Konsultasi Kesehatan Mental Mahasiswa
+                                    <h4 class="carousel-card__title">MentalBoost â€“ Konsultasi Kesehatan Mental Mahasiswa
                                     </h4>
                                     <p class="carousel-card__desc">Aplikasi web full-stack untuk memantau kesehatan
                                         mental melalui tes DASS-42 (Depression, Anxiety, Stress Scale) dengan
@@ -937,14 +966,14 @@
                                 </div>
                             </div>
 
-                            <!-- Card 13 — Auto Shorts V5 -->
+                            <!-- Card 13 â€” Auto Shorts V5 -->
                             <div class="carousel-card" data-category="ai">
                                 <div class="carousel-card__img">
                                     <img loading="lazy" src="assets/img/project/15.png" alt="Auto Shorts V5">
                                     <span class="carousel-card__cat">AI Automation</span>
                                 </div>
                                 <div class="carousel-card__body">
-                                    <h4 class="carousel-card__title">Auto Shorts V5 – YouTube Shorts Automation Robot
+                                    <h4 class="carousel-card__title">Auto Shorts V5 â€“ YouTube Shorts Automation Robot
                                     </h4>
                                     <p class="carousel-card__desc">Workflow N8N otomatis penuh: ambil video YouTube,
                                         pilih momen viral dengan AI (Groq LLaMA 70B), crop 9:16 via FFmpeg, lalu upload
@@ -975,7 +1004,55 @@
                     <div class="section__line"></div>
                 </div>
                 <div class="timeline">
-                    <!-- Experience BARU — IT Support PT. ITSJ (PALING TERKINI) -->
+                    <div class="timeline__progress" id="timelineProgress" aria-hidden="true">
+                        <span class="timeline__progress-head"></span>
+                    </div>
+
+                    <!-- Experience — Support Engineer AssistX Enterprise (TERBARU) -->
+                    <div class="timeline__item" data-type="contract">
+                        <div class="timeline__dot">
+                            <i class='bx bx-wrench'></i>
+                        </div>
+                        <div class="timeline__content">
+                            <div class="timeline__top-line"></div>
+                            <div class="timeline__img-wrapper timeline__img-wrapper--assistx">
+                                <div class="timeline__assistx-photo-wrap">
+                                    <img src="assets/img/work/work6.png" alt="AssistX Enterprise - Dokumentasi Lapangan" class="timeline__assistx-photo" decoding="async">
+                                </div>
+                                <div class="timeline__assistx-photo-wrap">
+                                    <img src="assets/img/work/work6-6.png" alt="AssistX Enterprise - Kantor & Infrastruktur Server" class="timeline__assistx-photo" decoding="async">
+                                </div>
+                                <div class="timeline__img-overlay"></div>
+                                <span class="timeline__status timeline__status--latest">
+                                    <i class='bx bx-radio-circle-marked'></i>
+                                    <span data-i18n="exp_latest">Terbaru</span>
+                                </span>
+                            </div>
+                            <div class="timeline__body">
+                                <h3 class="timeline__title" data-i18n="exp_assistx_title">Support Engineer</h3>
+                                <span class="timeline__company" data-i18n="exp_assistx_company">AssistX Enterprise &middot; Kontrak</span>
+                                <span class="timeline__location">
+                                    <i class='bx bx-map-pin'></i>
+                                    <span data-i18n="exp_assistx_location">Jl. Jenderal Sudirman No. 32 Lt. 6, RT.3/RW.2, Karet Tengsin, Kecamatan Tanah Abang, Kota Jakarta Pusat, Daerah Khusus Ibukota Jakarta 10210</span>
+                                </span>
+                                <ul class="timeline__list">
+                                    <li data-i18n="exp_assistx_r1">Bertugas sebagai <em>Enterprise Technical Support Engineer</em> untuk menjaga ketersediaan dan stabilitas sistem serta performa operasional proyek AssistX Enterprise.</li>
+                                    <li data-i18n="exp_assistx_r2">Mengelola infrastruktur <em>IT dan jaringan</em>, memantau sistem 24 jam, dan menangani gangguan dengan cepat untuk mengurangi waktu henti operasional.</li>
+                                    <li data-i18n="exp_assistx_r3">Menerapkan <em>sistem ticketing</em> untuk mencatat dan memantau permintaan dukungan, serta mengelola eskalasi untuk kendala kritis.</li>
+                                    <li data-i18n="exp_assistx_r4">Mengoperasikan <em>Ubuntu Server</em> dan melakukan <em>remote access</em> ke PC serta server Ubuntu menggunakan <em>AnyDesk</em> untuk pemeliharaan, troubleshooting, dan konfigurasi sistem, tanpa kehadiran fisik di lokasi <em>Bank BSI</em> seluruh Indonesia.</li>
+                                </ul>
+                            </div>
+                            <div class="timeline__footer">
+                                <span class="timeline__date">
+                                    <i class='bx bx-calendar'></i>
+                                    <span data-i18n="exp_assistx_date">Agustus 2026 â€“ November 2026</span>
+                                </span>
+                                <span class="timeline__duration" data-i18n="exp_assistx_duration">4 Bulan</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience â€” IT Support PT. ITSJ (Aktif) -->
                     <div class="timeline__item" data-type="internship">
                         <div class="timeline__dot">
                             <i class='bx bx-support'></i>
@@ -986,9 +1063,9 @@
                                 <img src="assets/img/work/work5.png" alt="PT. Info Tech Support Jabodetabek"
                                     class="timeline__company-img">
                                 <div class="timeline__img-overlay"></div>
-                                <span class="timeline__status timeline__status--latest">
+                                <span class="timeline__status timeline__status--active">
                                     <i class='bx bx-radio-circle-marked'></i>
-                                    <span data-i18n="exp_latest">Terbaru</span>
+                                    <span data-i18n="exp_active">Aktif</span>
                                 </span>
                             </div>
                             <div class="timeline__body">
@@ -1008,14 +1085,14 @@
                             <div class="timeline__footer">
                                 <span class="timeline__date">
                                     <i class='bx bx-calendar'></i>
-                                    <span data-exp-start="Apr 2025">April 2025 – Sekarang</span>
+                                    <span data-exp-start="Apr 2025">April 2025 â€“ Sekarang</span>
                                 </span>
                                 <span class="timeline__duration" data-start-date="2025-04-01"></span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Experience 0 — Freelance Web Developer -->
+                    <!-- Experience 0 â€” Freelance Web Developer -->
                     <div class="timeline__item" data-type="freelance">
                         <div class="timeline__dot">
                             <i class='bx bx-globe'></i>
@@ -1031,23 +1108,20 @@
                             </div>
                             <div class="timeline__body">
                                 <h3 class="timeline__title" data-i18n="exp_5_title">Freelance Web Developer</h3>
-                                <span class="timeline__company" data-i18n="exp_5_company">Self-Employed · Remote</span>
-                                <p class="timeline__desc" data-i18n="exp_5_desc">Merancang dan mengembangkan
-                                    website responsif untuk berbagai klien, termasuk company profile, landing
-                                    page, dan aplikasi web menggunakan React, Node.js, dan teknologi
-                                    modern lainnya.</p>
+                                <span class="timeline__company" data-i18n="exp_5_company">Self-Employed Â· Remote</span>
+                                <p class="timeline__desc" data-i18n="exp_5_desc">Merancang dan mengembangkan website responsif untuk berbagai klien, termasuk company profile, landing page, dan aplikasi web menggunakan React, Node.js, dan teknologi modern lainnya.</p>
                             </div>
                             <div class="timeline__footer">
                                 <span class="timeline__date">
                                     <i class='bx bx-calendar'></i>
-                                    <span data-exp-start-id="Agustus 2025" data-exp-start-en="August 2025">Agustus 2025 – Sekarang</span>
+                                    <span data-exp-start-id="Agustus 2025" data-exp-start-en="August 2025">Agustus 2025 â€“ Sekarang</span>
                                 </span>
-                                <span class="timeline__duration" data-start-date="2025-08-01">13 Bulan</span>
+                                <span class="timeline__duration" data-start-date="2025-08-01"></span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Experience 1 — Backend Developer -->
+                    <!-- Experience 1 â€” Backend Developer -->
                     <div class="timeline__item" data-type="internship">
                         <div class="timeline__dot">
                             <i class='bx bx-code-alt'></i>
@@ -1062,21 +1136,19 @@
                             <div class="timeline__body">
                                 <h3 class="timeline__title">Backend Developer</h3>
                                 <span class="timeline__company">PT Araz Inti Line (Zitline)</span>
-                                <p class="timeline__desc" data-i18n="exp_4_desc">Mengembangkan backend system
-                                    untuk manajemen IP Address internal perusahaan menggunakan Node.js, MySQL,
-                                    dan RESTful API.</p>
+                                <p class="timeline__desc" data-i18n="exp_4_desc">Mengembangkan backend system untuk manajemen IP Address internal perusahaan menggunakan Node.js, MySQL, dan RESTful API.</p>
                             </div>
                             <div class="timeline__footer">
                                 <span class="timeline__date">
                                     <i class='bx bx-calendar'></i>
-                                    <span data-i18n="exp_4_date">Februari – Mei 2025</span>
+                                    <span data-i18n="exp_4_date">Februari â€“ Mei 2025</span>
                                 </span>
                                 <span class="timeline__duration" data-i18n="exp_4_duration">4 Bulan</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Experience 2 — Guru TIK -->
+                    <!-- Experience 2 â€” Guru TIK -->
                     <div class="timeline__item" data-type="teaching">
                         <div class="timeline__dot">
                             <i class='bx bx-chalkboard'></i>
@@ -1091,20 +1163,19 @@
                             <div class="timeline__body">
                                 <h3 class="timeline__title" data-i18n="exp_2_title">Guru TIK</h3>
                                 <span class="timeline__company">SMAN 84 Jakarta</span>
-                                <p class="timeline__desc" data-i18n="exp_2_desc">Mengajar mata pelajaran
-                                    Teknologi Informasi dan Komunikasi (TIK) kepada siswa kelas X–XII.</p>
+                                <p class="timeline__desc" data-i18n="exp_2_desc">Mengajar mata pelajaran Teknologi Informasi dan Komunikasi (TIK) kepada siswa kelas Xâ€“XII.</p>
                             </div>
                             <div class="timeline__footer">
                                 <span class="timeline__date">
                                     <i class='bx bx-calendar'></i>
-                                    <span data-i18n="exp_2_date">Oktober – November 2024</span>
+                                    <span data-i18n="exp_2_date">Oktober â€“ November 2024</span>
                                 </span>
                                 <span class="timeline__duration" data-i18n="exp_2_duration">2 Bulan</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Experience 3 — IT Staff -->
+                    <!-- Experience 3 â€” IT Staff -->
                     <div class="timeline__item" data-type="internship">
                         <div class="timeline__dot">
                             <i class='bx bx-server'></i>
@@ -1119,21 +1190,19 @@
                             <div class="timeline__body">
                                 <h3 class="timeline__title" data-i18n="exp_itstaff_title">IT Staff</h3>
                                 <span class="timeline__company">Dinas Pendidikan Provinsi DKI Jakarta</span>
-                                <p class="timeline__desc" data-i18n="exp_1_desc">Pemeliharaan infrastruktur IT,
-                                    troubleshooting jaringan, dan dukungan teknis untuk sistem administrasi
-                                    instansi.</p>
+                                <p class="timeline__desc" data-i18n="exp_1_desc">Pemeliharaan infrastruktur IT, troubleshooting jaringan, dan dukungan teknis untuk sistem administrasi instansi.</p>
                             </div>
                             <div class="timeline__footer">
                                 <span class="timeline__date">
                                     <i class='bx bx-calendar'></i>
-                                    <span data-i18n="exp_1_date">Agustus – Oktober 2024</span>
+                                    <span data-i18n="exp_1_date">Agustus â€“ Oktober 2024</span>
                                 </span>
                                 <span class="timeline__duration" data-i18n="exp_1_duration">3 Bulan</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Experience 4 — Organisasi -->
+                    <!-- Experience 4 â€” Organisasi -->
                     <div class="timeline__item" data-type="organization">
                         <div class="timeline__dot">
                             <i class='bx bx-group'></i>
@@ -1145,22 +1214,20 @@
                                 <div class="timeline__img-overlay"></div>
                             </div>
                             <div class="timeline__body">
-                                <h3 class="timeline__title" data-i18n="exp_3_title">Anggota Divisi Pendidikan
-                                </h3>
-                                <span class="timeline__company">HIMSISFO UMB (2023 – 2024)</span>
-                                <p class="timeline__desc" data-i18n="exp_3_desc">Mengkoordinasikan kegiatan
-                                    edukasi, seminar teknologi, dan pelatihan keterampilan untuk masyarakat dan
-                                    mahasiswa.</p>
+                                <h3 class="timeline__title" data-i18n="exp_3_title">Anggota Divisi Pendidikan</h3>
+                                <span class="timeline__company">HIMSISFO UMB (2023 â€“ 2024)</span>
+                                <p class="timeline__desc" data-i18n="exp_3_desc">Mengkoordinasikan kegiatan edukasi, seminar teknologi, dan pelatihan keterampilan untuk masyarakat dan mahasiswa.</p>
                             </div>
                             <div class="timeline__footer">
                                 <span class="timeline__date">
                                     <i class='bx bx-calendar'></i>
-                                    <span>2023 – 2024</span>
+                                    <span>2023 â€“ 2024</span>
                                 </span>
                                 <span class="timeline__duration" data-i18n="exp_4_org_duration">1 Tahun</span>
                             </div>
                         </div>
                     </div>
+
                 </div>
             </div>
         </section>
@@ -1179,9 +1246,9 @@
                             <i class='bx bxs-graduation'></i>
                         </div>
                         <h3 class="edu-card__title">Universitas Mercu Buana</h3>
-                        <p class="edu-card__faculty" data-i18n="edu_faculty">Fakultas Ilmu Komputer – S1 Sistem
+                        <p class="edu-card__faculty" data-i18n="edu_faculty">Fakultas Ilmu Komputer â€“ S1 Sistem
                             Informasi</p>
-                        <p class="edu-card__year">2022 – <span data-i18n="edu_present">2026</span></p>
+                        <p class="edu-card__year">2022 â€“ <span data-i18n="edu_present">2026</span></p>
                         <div class="edu-card__gpa">
                             <span class="gpa-label">IPK</span>
                             <span class="gpa-value">3.57 / 4.00</span>
@@ -1195,7 +1262,7 @@
                         <ul class="edu-card__list">
                             <li>
                                 <i class='bx bx-check-circle'></i>
-                                <span data-i18n="cert_1">Bahasa Inggris – Intermediate (TOEFL Score 620)</span>
+                                <span data-i18n="cert_1">Bahasa Inggris â€“ Intermediate (TOEFL Score 620)</span>
                             </li>
                             <li>
                                 <i class='bx bx-check-circle'></i>
@@ -1211,7 +1278,7 @@
                             </li>
                             <li>
                                 <i class='bx bx-check-circle'></i>
-                                <span>Junior Network Administrator – Digital Talent Scholarship</span>
+                                <span>Junior Network Administrator â€“ Digital Talent Scholarship</span>
                             </li>
                         </ul>
                     </div>
@@ -1229,6 +1296,7 @@
                             <button class="cert-btn cert-btn--prev" id="certPrev" aria-label="Previous">
                                 <i class='bx bx-chevron-left'></i>
                             </button>
+                            <span class="cert-carousel__counter" id="certCounter" aria-live="polite">1 / 10</span>
                             <button class="cert-btn cert-btn--next" id="certNext" aria-label="Next">
                                 <i class='bx bx-chevron-right'></i>
                             </button>
@@ -1241,9 +1309,7 @@
                             <!-- Card 0: BNSP (paling utama) -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/BNSP_Sertifikat_Azzikra_Praqasta_Kusuma_41822010100.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/00-bnsp.jpg" alt="Sertifikat Kompetensi BNSP: Software Engineer" loading="eager" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/BNSP_Sertifikat_Azzikra_Praqasta_Kusuma_41822010100.pdf"
                                             target="_blank" class="cert-action-btn cert-action-btn--view">
@@ -1265,9 +1331,7 @@
                             <!-- Card 1: TOEFL -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/sertifikat Toefl.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/01-toefl.jpg" alt="TOEFL Certificate (Score 620)" loading="eager" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/sertifikat Toefl.pdf" target="_blank"
                                             class="cert-action-btn cert-action-btn--view">
@@ -1290,9 +1354,7 @@
                             <!-- Card 2: Ethical Hacker -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/Ethical_Hacker_Badge20240203-29-cbvz8m.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/02-cisco-ethical-hacker.jpg" alt="Ethical Hacker" loading="eager" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/Ethical_Hacker_Badge20240203-29-cbvz8m.pdf"
                                             target="_blank" class="cert-action-btn cert-action-btn--view">
@@ -1312,12 +1374,10 @@
                                 </div>
                             </div>
 
-                            <!-- Card 3: Cisco — Intro to Cybersecurity -->
+                            <!-- Card 3: Cisco â€” Intro to Cybersecurity -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/Introduction_to_Cybersecurity_Badge20240130-29-bwq4nl.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/03-cisco-intro-cyber.jpg" alt="Introduction to Cybersecurity" loading="eager" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/Introduction_to_Cybersecurity_Badge20240130-29-bwq4nl.pdf"
                                             target="_blank" class="cert-action-btn cert-action-btn--view">
@@ -1337,12 +1397,10 @@
                                 </div>
                             </div>
 
-                            <!-- Card 4: Cisco — Networking Basics -->
+                            <!-- Card 4: Cisco â€” Networking Basics -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/Networking_Basics_Badge20240131-29-rkwr85.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/04-cisco-net-basics.jpg" alt="Networking Basics" loading="eager" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/Networking_Basics_Badge20240131-29-rkwr85.pdf"
                                             target="_blank" class="cert-action-btn cert-action-btn--view">
@@ -1362,12 +1420,10 @@
                                 </div>
                             </div>
 
-                            <!-- Card 5: Cisco — Networking Devices -->
+                            <!-- Card 5: Cisco â€” Networking Devices -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/Networking_Devices_and_Initial_Configuration_Badge20240130-29-vbrsfv.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/05-cisco-net-devices.jpg" alt="Networking Devices & Initial Configuration" loading="eager" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/Networking_Devices_and_Initial_Configuration_Badge20240130-29-vbrsfv.pdf"
                                             target="_blank" class="cert-action-btn cert-action-btn--view">
@@ -1390,9 +1446,7 @@
                             <!-- Card 6: Belajar JavaScript Async (Dicoding) -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/Belajar JavaScript Async.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/06-codepolitan-async.jpg" alt="Belajar JavaScript Async" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/Belajar JavaScript Async.pdf" target="_blank"
                                             class="cert-action-btn cert-action-btn--view">
@@ -1414,9 +1468,7 @@
                             <!-- Card 7: Pemrograman JavaScript Dalam Pemrograman Web -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/Pemrograman JavaScript Dalam Pemrograman Web.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/07-codepolitan-js-web.jpg" alt="Pemrograman JavaScript Dalam Pemrograman Web" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/Pemrograman JavaScript Dalam Pemrograman Web.pdf"
                                             target="_blank" class="cert-action-btn cert-action-btn--view">
@@ -1438,9 +1490,7 @@
                             <!-- Card 8: Classical Cryptography -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/Certificate-of-Completion-Classical-Cryptography-for-Beginner.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/08-cyber-crypto.jpg" alt="Classical Cryptography for Beginner" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/Certificate-of-Completion-Classical-Cryptography-for-Beginner.pdf"
                                             target="_blank" class="cert-action-btn cert-action-btn--view">
@@ -1460,12 +1510,10 @@
                                 </div>
                             </div>
 
-                            <!-- Card 9: TryHackMe — Intro to InfoSec -->
+                            <!-- Card 9: TryHackMe â€” Intro to InfoSec -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/Certificate-of-Completion-Introduction-to-Information-Security.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/09-cyber-infosec.jpg" alt="Introduction to Information Security" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/Certificate-of-Completion-Introduction-to-Information-Security.pdf"
                                             target="_blank" class="cert-action-btn cert-action-btn--view">
@@ -1485,12 +1533,10 @@
                                 </div>
                             </div>
 
-                            <!-- Card 10: TryHackMe — Pre-Security -->
+                            <!-- Card 10: TryHackMe â€” Pre-Security -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/Certificate-of-Completion-Pre-Security.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/10-cyber-presec.jpg" alt="Pre-Security" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/Certificate-of-Completion-Pre-Security.pdf"
                                             target="_blank" class="cert-action-btn cert-action-btn--view">
@@ -1513,9 +1559,7 @@
                             <!-- Card 11: Course sertifikat_course_251 -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/sertifikat_course_251_2279118_160725140942.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/11-dicoding-aws.jpg" alt="Belajar Dasar Cloud dan Gen AI di AWS" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/sertifikat_course_251_2279118_160725140942.pdf"
                                             target="_blank" class="cert-action-btn cert-action-btn--view">
@@ -1534,12 +1578,10 @@
                                 </div>
                             </div>
 
-                            <!-- Card 12: Dicoding — Flutter -->
+                            <!-- Card 12: Dicoding â€” Flutter -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/dicoding-developer-coaching-53-flutter-buat-aplikasimu-mendunia-dengan-lokalisasi-dan-aksesibilitas-certificate.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/12-dicoding-flutter.jpg" alt="Flutter: Lokalisasi & Aksesibilitas" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/dicoding-developer-coaching-53-flutter-buat-aplikasimu-mendunia-dengan-lokalisasi-dan-aksesibilitas-certificate.pdf"
                                             target="_blank" class="cert-action-btn cert-action-btn--view">
@@ -1561,9 +1603,7 @@
                             <!-- Card 13: Junior Network Administrator -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/Sertifikat_Az'zikra praqasta kusuma_Junior Network Administrator.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/13-kominfo-jna.jpg" alt="Junior Network Administrator" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/Sertifikat_Az'zikra praqasta kusuma_Junior Network Administrator.pdf"
                                             target="_blank" class="cert-action-btn cert-action-btn--view">
@@ -1583,12 +1623,10 @@
                                 </div>
                             </div>
 
-                            <!-- Card 14: GemastikXV CTF — ACHIEVEMENT -->
+                            <!-- Card 14: GemastikXV CTF - ACHIEVEMENT -->
                             <div class="cert-card cert-card--achievement">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/GemastikXV CTF.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/14-gemastik-ctf.jpg" alt="Peserta - Keamanan Siber (CTF)" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/GemastikXV CTF.pdf" target="_blank"
                                             class="cert-action-btn cert-action-btn--view">
@@ -1601,9 +1639,9 @@
                                     </div>
                                 </div>
                                 <div class="cert-card__info">
-                                    <span class="cert-card__issuer"><i class='bx bx-shield-alt-2'></i> GEMASTIK XV –
+                                    <span class="cert-card__issuer"><i class='bx bx-shield-alt-2'></i> GEMASTIK XV -
                                         Kemendikbud</span>
-                                    <h4 class="cert-card__name">Peserta – Keamanan Siber (CTF)</h4>
+                                    <h4 class="cert-card__name">Peserta - Keamanan Siber (CTF)</h4>
                                     <span class="cert-card__year">2022</span>
                                 </div>
                             </div>
@@ -1611,9 +1649,7 @@
                             <!-- Card 15: Data Science Komdigi -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/4816a304-d65a-4fc0-9a8e-cdd2f99e20e4.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/15-komdigi-datasci.jpg" alt="Data Science dan Pemanfaatannya di Berbagai Sektor" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/4816a304-d65a-4fc0-9a8e-cdd2f99e20e4.pdf"
                                             target="_blank" class="cert-action-btn cert-action-btn--view">
@@ -1636,9 +1672,7 @@
                             <!-- Card 16: Juara 2 Aplikasi SI -->
                             <div class="cert-card cert-card--achievement">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/Juara 2 Aplikasi SI.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/16-juara2-si.jpg" alt="Juara 2 - Kompetisi Aplikasi Sistem Informasi" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/Juara 2 Aplikasi SI.pdf" target="_blank"
                                             class="cert-action-btn cert-action-btn--view">
@@ -1653,17 +1687,15 @@
                                 <div class="cert-card__info">
                                     <span class="cert-card__issuer"><i class='bx bx-trophy'></i> Kompetisi
                                         Akademik</span>
-                                    <h4 class="cert-card__name">Juara 2 – Kompetisi Aplikasi Sistem Informasi</h4>
+                                    <h4 class="cert-card__name">Juara 2 - Kompetisi Aplikasi Sistem Informasi</h4>
                                     <span class="cert-card__year">2026</span>
                                 </div>
                             </div>
 
-                            <!-- Card 17: Oracle — Database Design -->
+                            <!-- Card 17: Oracle â€” Database Design -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/Database Design.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/17-oracle-db-design.jpg" alt="Database Design" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/Database Design.pdf" target="_blank"
                                             class="cert-action-btn cert-action-btn--view">
@@ -1682,12 +1714,10 @@
                                 </div>
                             </div>
 
-                            <!-- Card 18: Oracle — Database Programming with SQL -->
+                            <!-- Card 18: Oracle â€” Database Programming with SQL -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/Database Programming with SQL.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/18-oracle-sql.jpg" alt="Database Programming with SQL" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/Database Programming with SQL.pdf" target="_blank"
                                             class="cert-action-btn cert-action-btn--view">
@@ -1706,12 +1736,10 @@
                                 </div>
                             </div>
 
-                            <!-- Card 19: Oracle — Java Fundamentals -->
+                            <!-- Card 19: Oracle â€” Java Fundamentals -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/Sertifikat Orecle Java Fundamentals Az_zikra Praqasta Kusuma.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/19-oracle-java-fund.jpg" alt="Java Fundamentals" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/Sertifikat Orecle Java Fundamentals Az_zikra Praqasta Kusuma.pdf"
                                             target="_blank" class="cert-action-btn cert-action-btn--view">
@@ -1730,12 +1758,10 @@
                                 </div>
                             </div>
 
-                            <!-- Card 20: Oracle — Java Programming -->
+                            <!-- Card 20: Oracle â€” Java Programming -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/Sertifikat Orecle Java Programming Az_zikra Praqasta Kusuma.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/20-oracle-java-prog.jpg" alt="Java Programming" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/Sertifikat Orecle Java Programming Az_zikra Praqasta Kusuma.pdf"
                                             target="_blank" class="cert-action-btn cert-action-btn--view">
@@ -1757,8 +1783,7 @@
                             <!-- Card 21: Silver Medal Pekan Inovasi Nasional -->
                             <div class="cert-card cert-card--achievement">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas" data-pdf="assets/sertifikat/Inovas INNOP.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/21-silver-innop.jpg" alt="Juara Silver Medal - Pekan Inovasi Nasional" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/Inovas INNOP.pdf" target="_blank"
                                             class="cert-action-btn cert-action-btn--view">
@@ -1773,7 +1798,7 @@
                                 <div class="cert-card__info">
                                     <span class="cert-card__issuer"><i class='bx bx-medal'></i> Pekan Inovasi
                                         Nasional</span>
-                                    <h4 class="cert-card__name">Juara Silver Medal – Pekan Inovasi Nasional</h4>
+                                    <h4 class="cert-card__name">Juara Silver Medal - Pekan Inovasi Nasional</h4>
                                     <span class="cert-card__year">2024</span>
                                 </div>
                             </div>
@@ -1781,9 +1806,7 @@
                             <!-- Card 22: KP Zitline -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/Sertifikat KP Zitline Azzikra Praqasta Kusuma.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/22-kp-zitline.jpg" alt="Sertifikat Kerja Praktik" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/Sertifikat KP Zitline Azzikra Praqasta Kusuma.pdf"
                                             target="_blank" class="cert-action-btn cert-action-btn--view">
@@ -1806,8 +1829,7 @@
                             <!-- Card 23: document.pdf -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas" data-pdf="assets/sertifikat/document.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/23-sertifikat-resmi.jpg" alt="Azzikra Praqasta Kusuma" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/document.pdf" target="_blank"
                                             class="cert-action-btn cert-action-btn--view">
@@ -1829,8 +1851,7 @@
                             <!-- Card 24: SMAN 84 Jakarta Kerja Praktik -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas" data-pdf="assets/sertifikat/1742056395768.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/24-kp-sman84.jpg" alt="Surat Keterangan Kerja Praktik" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/1742056395768.pdf" target="_blank"
                                             class="cert-action-btn cert-action-btn--view">
@@ -1853,9 +1874,7 @@
                             <!-- Card 25: Public Speaking -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/Soft Skill Public Speaking.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/25-public-speaking.jpg" alt="Public Speaking" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/Soft Skill Public Speaking.pdf" target="_blank"
                                             class="cert-action-btn cert-action-btn--view">
@@ -1878,9 +1897,7 @@
                             <!-- Card 26: Network Systems Admin -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/Network and Systems Administrator Technical Training.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/26-udemy-sysadmin.jpg" alt="Network and Systems Administrator Technical Training" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/Network and Systems Administrator Technical Training.pdf" target="_blank"
                                             class="cert-action-btn cert-action-btn--view">
@@ -1899,12 +1916,10 @@
                                 </div>
                             </div>
 
-                            <!-- Card 27: Fajri Ramadhan.pdf — PKM UMB -->
+                            <!-- Card 27: Fajri Ramadhan.pdf â€” PKM UMB -->
                             <div class="cert-card">
                                 <div class="cert-card__preview">
-                                    <canvas class="cert-canvas"
-                                        data-pdf="assets/sertifikat/Fajri Ramadhan.pdf"></canvas>
-                                    <div class="cert-card__loading"><i class='bx bx-loader-alt bx-spin'></i></div>
+                                    <img class="cert-thumb" src="assets/sertifikat/thumbs/27-pkm-umb.jpg" alt="Lolos Seleksi Internal PKM 2025" loading="lazy" decoding="async">
                                     <div class="cert-card__overlay">
                                         <a href="assets/sertifikat/Fajri Ramadhan.pdf" target="_blank"
                                             class="cert-action-btn cert-action-btn--view">
@@ -1940,7 +1955,7 @@
                             <div>
                                 <h4 data-i18n="org_name">Himpunan Mahasiswa Sistem Informasi Universitas Mercu Buana
                                 </h4>
-                                <span data-i18n="org_role">Anggota Divisi Pendidikan | 2023 – 2024</span>
+                                <span data-i18n="org_role">Anggota Divisi Pendidikan | 2023 â€“ 2024</span>
                             </div>
                         </div>
                         <ul class="org-card__list">
@@ -1979,7 +1994,7 @@
                     <div class="contact__info">
                         <div class="contact__intro-block">
                             <i class='bx bx-chat'></i>
-                            <p data-i18n="contact_intro">Punya proyek atau ide yang ingin diwujudkan? Hubungi saya — saya membalas dalam <strong>24 jam</strong>.</p>
+                            <p data-i18n="contact_intro">Punya proyek atau ide yang ingin diwujudkan? Hubungi saya â€” saya membalas dalam <strong>24 jam</strong>.</p>
                         </div>
 
                         <div class="contact__details">
@@ -2092,7 +2107,7 @@
                 </div>
             </div>
             <div class="footer__bottom">
-                <p>© 2026 Azzikra Praqasta Kusuma. <span data-i18n="footer_rights">Hak cipta dilindungi.</span></p>
+                <p>Â© 2026 Azzikra Praqasta Kusuma. <span data-i18n="footer_rights">Hak cipta dilindungi.</span></p>
             </div>
         </div>
     </footer>
@@ -2146,7 +2161,7 @@
     <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
     <script src="assets/js/i18n.js"></script>
-    <script src="assets/js/main.js?v=7"></script>
+    <script src="assets/js/main.js?v=30"></script>
 </body>
 
 </html>

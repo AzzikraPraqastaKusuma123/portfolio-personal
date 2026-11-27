@@ -18,6 +18,17 @@ if (window.location.hash) {
     history.replaceState(null, null, window.location.pathname);
 }
 
+// ===== PAGE LOADER =====
+// Handled immediately at top of <body> by assets/js/loader.js.
+(function ensureLoaderSafety() {
+    if (window.__arLoaderActive) return;
+    var loader = document.getElementById('pageLoader');
+    if (loader) {
+        loader.classList.add('loader--hidden');
+        document.body.classList.remove('is-loading');
+    }
+})();
+
 // ===== i18n TRANSLATIONS =====
 
 const translations = {
@@ -148,9 +159,17 @@ const translations = {
 
         project_sales_details: "Membangun arsitektur full stack menggunakan Node.js, Express.js, React.js, dan MySQL. Fitur utama meliputi dashboard dinamis dengan Chart.js, manajemen pengguna lengkap (NIK, profil detail), manajemen produk & target penjualan, pencatatan pencapaian sales, serta ekspor laporan ke Excel dengan ExcelJS. Dilengkapi autentikasi JWT dan antarmuka responsif di berbagai perangkat.",
 
+        project_padi_title: "Deteksi Otomatis Penyakit Daun Padi (PadiGuard)",
+
         project_padi_desc: "Aplikasi web full-stack untuk deteksi otomatis penyakit daun padi menggunakan deep learning ResNet50v2 dan Google Gemini API.",
 
         project_padi_details: "Membangun sistem deteksi penyakit tanaman end-to-end dengan Node.js, Express.js, React.js, dan MySQL. Mengintegrasikan model ONNX ResNet50v2 untuk klasifikasi gambar, Google Gemini API untuk rekomendasi dan informasi dinamis, fitur kamera real-time (depan/belakang), unggah gambar dengan drag-and-drop, autentikasi JWT, serta dashboard admin untuk manajemen pengguna dan data penyakit.",
+
+        project_itsj_crm_title: "Website CRM & Company Profile PT Info Tech Support",
+
+        project_itsj_crm_desc: "Aplikasi website CRM dan company profile PT Info Tech Support Jabodetabek berbasis Laravel PHP untuk manajemen klien, layanan IT terintegrasi, dan dashboard monitoring real-time.",
+
+        project_itsj_crm_details: "Mengembangkan platform web company profile sekaligus sistem CRM (Customer Relationship Management) untuk PT Info Tech Support Jabodetabek menggunakan Laravel dan PHP. Fitur mencakup profil perusahaan & katalog layanan IT, manajemen data klien dan proyek, modul review sistem pelanggan, dashboard monitoring real-time, integrasi database MySQL, serta antarmuka responsif multi-perangkat (web & mobile).",
 
         // Experience
 
@@ -264,6 +283,28 @@ const translations = {
 
         // IT Support ITSJ
         exp_latest: "Terbaru",
+        exp_active: "Aktif",
+        exp_work_photo: "Dokumentasi Kerja Lapangan",
+        exp_type_contract: "Kontrak",
+        exp_type_parttime: "Part-time",
+        exp_type_remote: "Remote",
+        exp_type_hybrid: "Hybrid",
+        exp_type_onsite: "On-site",
+        exp_assistx_location_short: "Jl. Jenderal Sudirman No. 32 Lt. 6, Tanah Abang, Jakarta Pusat 10210",
+        exp_itsj_location_short: "Joglo, Kembangan, Jakarta Barat · On-site",
+        exp_zitline_desc: "Mengembangkan sistem backend berbasis RESTful API menggunakan Node.js dan MySQL untuk manajemen IP Address internal perusahaan.",
+        exp_zitline_title: "Backend Developer",
+        // AssistX Enterprise
+        exp_assistx_title: "Support Engineer",
+        exp_assistx_company: "AssistX Enterprise · Kontrak",
+        exp_assistx_role_tag: "Enterprise Technical Support",
+        exp_assistx_location: "Jl. Jenderal Sudirman No. 32 Lt. 6, RT.3/RW.2, Karet Tengsin, Kecamatan Tanah Abang, Kota Jakarta Pusat, Daerah Khusus Ibukota Jakarta 10210",
+        exp_assistx_r1: "Bertugas sebagai <em>Enterprise Technical Support Engineer</em> untuk menjaga ketersediaan dan stabilitas sistem serta performa operasional proyek AssistX Enterprise.",
+        exp_assistx_r2: "Mengelola infrastruktur <em>IT dan jaringan</em>, memantau sistem 24 jam, dan menangani gangguan dengan cepat untuk mengurangi waktu henti operasional.",
+        exp_assistx_r3: "Menerapkan <em>sistem ticketing</em> untuk mencatat dan memantau permintaan dukungan, serta mengelola eskalasi untuk kendala kritis.",
+        exp_assistx_r4: "Mengoperasikan <em>Ubuntu Server</em> dan melakukan <em>remote access</em> ke PC serta server Ubuntu menggunakan <em>AnyDesk</em> untuk pemeliharaan, troubleshooting, dan konfigurasi sistem, tanpa kehadiran fisik di lokasi <em>Bank BSI</em> seluruh Indonesia.",
+        exp_assistx_date: "Agustus 2026 – November 2026",
+        exp_assistx_duration: "4 Bulan",
         exp_itsj_title: "IT Support",
 
         exp_itsj_desc: "Bertanggung jawab dalam pemeliharaan dan dukungan infrastruktur IT di beberapa institusi pendidikan termasuk TK, SD, SMP, dan SMA Al Azhar Kembangan serta Yayasan Al Ikhwan.",
@@ -435,9 +476,17 @@ const translations = {
 
         project_sales_details: "Built full stack architecture using Node.js, Express.js, React.js, and MySQL. Key features include dynamic dashboard with Chart.js, comprehensive user management (ID number, detailed profiles), product & sales target management, achievement tracking, and Excel report export with ExcelJS. Equipped with JWT authentication and responsive UI across devices.",
 
+        project_padi_title: "Automatic Rice Leaf Disease Detection (PadiGuard)",
+
         project_padi_desc: "Full-stack web application for automatic rice leaf disease detection using ResNet50v2 deep learning and Google Gemini API.",
 
         project_padi_details: "Built an end-to-end plant disease detection system with Node.js, Express.js, React.js, and MySQL. Integrated ONNX ResNet50v2 model for image classification, Google Gemini API for dynamic recommendations and information, real-time camera features (front/rear), drag-and-drop image upload, JWT authentication, and admin dashboard for user and disease data management.",
+
+        project_itsj_crm_title: "CRM & Company Profile Website – PT Info Tech Support",
+
+        project_itsj_crm_desc: "CRM web application and company profile for PT Info Tech Support Jabodetabek built with Laravel PHP for client management, integrated IT services, and a real-time monitoring dashboard.",
+
+        project_itsj_crm_details: "Developed an integrated company profile website and CRM (Customer Relationship Management) system for PT Info Tech Support Jabodetabek using Laravel and PHP. Features include company profile & IT service catalog pages, client & project management modules, a customer review system, a real-time monitoring dashboard, MySQL database integration, and a responsive multi-device UI across web and mobile.",
 
         // Experience
 
@@ -551,6 +600,28 @@ const translations = {
 
         // IT Support ITSJ
         exp_latest: "Latest",
+        // AssistX Enterprise
+        exp_assistx_title: "Support Engineer",
+        exp_assistx_company: "AssistX Enterprise · Contract",
+        exp_assistx_role_tag: "Enterprise Technical Support",
+        exp_assistx_location: "Jl. Jenderal Sudirman No. 32 6th Fl, RT.3/RW.2, Karet Tengsin, Tanah Abang, Central Jakarta 10210",
+        exp_assistx_r1: "Served as an <em>Enterprise Technical Support Engineer</em> to ensure system availability, stability, and operational performance for the AssistX Enterprise project.",
+        exp_assistx_r2: "Managed <em>IT infrastructure and networks</em>, monitored systems 24/7, and resolved incidents swiftly to minimize operational downtime.",
+        exp_assistx_r3: "Implemented a <em>ticketing system</em> to record and monitor support requests, managing escalation procedures for critical issues.",
+        exp_assistx_r4: "Operated <em>Ubuntu Server</em> and conducted <em>remote access</em> to Ubuntu PCs and servers via <em>AnyDesk</em> for maintenance, troubleshooting, and system configuration without physical presence at <em>Bank BSI</em> branches across Indonesia.",
+        exp_assistx_date: "August 2026 – November 2026",
+        exp_assistx_duration: "4 Months",
+        exp_active: "Active",
+        exp_work_photo: "Workplace Documentation",
+        exp_type_contract: "Contract",
+        exp_type_parttime: "Part-time",
+        exp_type_remote: "Remote",
+        exp_type_hybrid: "Hybrid",
+        exp_type_onsite: "On-site",
+        exp_assistx_location_short: "Jl. Jenderal Sudirman No. 32 6th Fl, Tanah Abang, Central Jakarta 10210",
+        exp_itsj_location_short: "Joglo, Kembangan, West Jakarta · On-site",
+        exp_zitline_desc: "Developed RESTful API-based backend systems using Node.js and MySQL for internal company IP address management.",
+        exp_zitline_title: "Backend Developer",
         exp_itsj_title: "IT Support",
 
         exp_itsj_desc: "Responsible for maintaining and supporting IT infrastructure across educational institutions including TK, SD, SMP, and SMA Al Azhar Kembangan, as well as Yayasan Al Ikhwan.",
@@ -638,6 +709,10 @@ document.addEventListener('DOMContentLoaded', () => {
     initTypewriter();
 
     initHeroTypewriter();
+
+    initHeroOrbit();
+
+    initTimelineProgress();
 
 });
 
@@ -730,15 +805,14 @@ function setLanguage(lang) {
     // Update all elements with data-i18n
 
     document.querySelectorAll('[data-i18n]').forEach(el => {
-
         const key = el.dataset.i18n;
-
-        if (t[key]) {
-
-            el.textContent = t[key];
-
+        if (t[key] !== undefined) {
+            if (typeof t[key] === 'string' && t[key].includes('<')) {
+                el.innerHTML = t[key];
+            } else {
+                el.textContent = t[key];
+            }
         }
-
     });
 
     // Update toggle buttons text (top-card and any future toggles)
@@ -1064,7 +1138,7 @@ function initCommandMenu() {
         item.addEventListener('click', (e) => {
             e.preventDefault();
             const action = item.dataset.action;
-            
+
             if (action === 'scroll') {
                 const target = document.querySelector(item.dataset.target);
                 if (target) {
@@ -1143,8 +1217,8 @@ function initCustomCursor() {
     requestAnimationFrame(updateFollower);
 
     // Magnetic / Hover state on interactive elements
-    const interactables = document.querySelectorAll('a, button, input, textarea, select, .nav__toggle, .nav__close, .top-card, .carousel-card');
-    
+    const interactables = document.querySelectorAll('a, button, input, textarea, select, .nav__toggle, .nav__close, .top-card, .carousel-card, .hero__image-wrapper');
+
     interactables.forEach(el => {
         el.addEventListener('mouseenter', () => {
             cursor.classList.add('hover');
@@ -1169,7 +1243,7 @@ function initHackerScramble() {
     const startScramble = () => {
         let iteration = 0;
         clearInterval(interval);
-        
+
         interval = setInterval(() => {
             nameElement.innerText = originalText
                 .split("")
@@ -1185,7 +1259,7 @@ function initHackerScramble() {
             if (iteration >= originalText.length) {
                 clearInterval(interval);
             }
-            
+
             // Adjust speed of descrambling
             iteration += 1 / 3;
         }, 30);
@@ -1193,7 +1267,7 @@ function initHackerScramble() {
 
     // Scramble on hover
     nameElement.addEventListener("mouseover", startScramble);
-    
+
     // Scramble once on load
     setTimeout(startScramble, 500);
 }
@@ -1602,7 +1676,7 @@ function initCarousel() {
     function startAutoSlide() {
         stopAutoSlide();
         // Skip auto slide if we are in mobile/responsive view
-        if (window.innerWidth <= 768) return; 
+        if (window.innerWidth <= 768) return;
 
         autoSlideTimer = setInterval(() => {
 
@@ -1678,7 +1752,8 @@ function initCarouselFilter() {
 
             allCards.forEach(card => {
 
-                const match = filter === 'all' || card.dataset.category === filter;
+                const categories = (card.dataset.category || '').split(/\s+/);
+                const match = filter === 'all' || categories.includes(filter);
 
                 if (match) {
 
@@ -1803,7 +1878,7 @@ function initScrollReveal() {
 
     sr.reveal('.hero__social', { delay: 600 });
 
-    sr.reveal('.hero__image', { origin: 'right', delay: 300 });
+    sr.reveal('.hero__image', { origin: 'bottom', distance: '24px', delay: 200 });
 
     sr.reveal('.about__image', { origin: 'left' });
 
@@ -1880,168 +1955,176 @@ function initContactForm() {
 }
 
 /* ============================================================
-   CERTIFICATE CAROUSEL — PDF.js
+   CERTIFICATE CAROUSEL (Slide Gallery + Instant Thumbnails)
    ============================================================ */
 
 (function initCertCarousel() {
-
-    // Setup PDF.js worker
-    if (typeof pdfjsLib === 'undefined') return;
-    pdfjsLib.GlobalWorkerOptions.workerSrc =
-        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
     const track = document.getElementById('certTrack');
     const prevBtn = document.getElementById('certPrev');
     const nextBtn = document.getElementById('certNext');
     const dotsEl = document.getElementById('certDots');
+    const counterEl = document.getElementById('certCounter');
 
     if (!track || !prevBtn || !nextBtn || !dotsEl) return;
 
     const cards = Array.from(track.querySelectorAll('.cert-card'));
     const total = cards.length;
-    let current = 0;
-    let rendered = new Set();
+    if (!total) return;
 
-    // How many cards visible at once (responsive)
+    let current = 0;
+
+    // Number of cards visible per slide (responsive)
     function getVisible() {
         if (window.innerWidth <= 600) return 1;
         if (window.innerWidth <= 992) return 2;
         return 3;
     }
 
-    // Total slide positions
     function maxIndex() {
         return Math.max(0, total - getVisible());
     }
 
-    // Slide to index
-    function goTo(idx) {
+    // Build page stops: step cleanly by visible count, clamping final stop so all slots stay filled
+    function getPageStops() {
         const vis = getVisible();
+        const max = maxIndex();
+        const stops = [];
+        for (let idx = 0; idx < max; idx += vis) {
+            stops.push(idx);
+        }
+        if (stops[stops.length - 1] !== max) {
+            stops.push(max);
+        }
+        return stops;
+    }
+
+    function getNearestPageIdx(cardIdx, stops) {
+        let best = 0;
+        let bestDist = Infinity;
+        stops.forEach((s, i) => {
+            const d = Math.abs(s - cardIdx);
+            if (d < bestDist) {
+                bestDist = d;
+                best = i;
+            }
+        });
+        return best;
+    }
+
+    // Slide smoothly to card index using actual DOM offsetLeft (subpixel-safe across breakpoints)
+    function goTo(idx, instant = false) {
+        const stops = getPageStops();
         current = Math.max(0, Math.min(idx, maxIndex()));
 
-        // Compute offset: each card width = track wrapper width / vis
-        const wrapper = track.parentElement;
-        const wrapW = wrapper.offsetWidth;
-        const gapPx = parseFloat(getComputedStyle(track).gap) || 0;
-        const cardW = (wrapW - gapPx * (vis - 1)) / vis;
-        const offset = current * (cardW + gapPx);
+        const targetCard = cards[current];
+        const offset = targetCard ? targetCard.offsetLeft : 0;
+        if (instant) {
+            track.style.transition = 'none';
+            track.style.transform = `translate3d(-${offset}px, 0, 0)`;
+            void track.offsetWidth;
+            track.style.transition = '';
+        } else {
+            track.style.transform = `translate3d(-${offset}px, 0, 0)`;
+        }
 
-        track.style.transform = `translateX(-${offset}px)`;
-
-        // Update dots
-        document.querySelectorAll('.cert-dot').forEach((d, i) => {
-            d.classList.toggle('active', i === current);
+        const activePage = getNearestPageIdx(current, stops);
+        dotsEl.querySelectorAll('.cert-dot').forEach((d, i) => {
+            d.classList.toggle('active', i === activePage);
         });
 
-        // Prev/next state
+        if (counterEl) {
+            counterEl.textContent = `${activePage + 1} / ${stops.length}`;
+        }
+
         prevBtn.disabled = current === 0;
         nextBtn.disabled = current >= maxIndex();
-
-        // Render visible PDFs
-        renderVisible();
     }
 
-    // Render PDF thumbnails that are now in view
-    function renderVisible() {
-        const vis = getVisible();
-        for (let i = current; i < current + vis && i < total; i++) {
-            if (!rendered.has(i)) {
-                renderCard(cards[i]);
-                rendered.add(i);
-            }
+    function stepSlide(dir) {
+        const stops = getPageStops();
+        const curPage = getNearestPageIdx(current, stops);
+        const nextPage = Math.max(0, Math.min(curPage + dir, stops.length - 1));
+        goTo(stops[nextPage]);
+    }
+
+    // Build dot indicators aligned to slide pages
+    function buildDots() {
+        dotsEl.innerHTML = '';
+        const stops = getPageStops();
+        if (stops.length > 16) {
+            // Keep UI uncluttered on 1-per-slide mobile by relying on prev/next + counter pill
+            dotsEl.style.display = 'none';
+            return;
         }
-    }
-
-    // Render a single card's PDF page 1 onto its canvas
-    function renderCard(card) {
-        const canvas = card.querySelector('.cert-canvas');
-        const loading = card.querySelector('.cert-card__loading');
-        if (!canvas) return;
-
-        const pdfPath = canvas.getAttribute('data-pdf');
-        if (!pdfPath) return;
-
-        pdfjsLib.getDocument(pdfPath).promise.then(function (pdf) {
-            return pdf.getPage(1);
-        }).then(function (page) {
-            const preview = canvas.parentElement;
-            const W = preview.offsetWidth || 300;
-            const viewport = page.getViewport({ scale: 1 });
-            const scale = W / viewport.width;
-            const scaled = page.getViewport({ scale });
-
-            canvas.width = scaled.width;
-            canvas.height = scaled.height;
-
-            const ctx = canvas.getContext('2d');
-            return page.render({ canvasContext: ctx, viewport: scaled }).promise;
-        }).then(function () {
-            if (loading) loading.classList.add('hidden');
-        }).catch(function (err) {
-            console.warn('PDF render error:', err);
-            if (loading) {
-                loading.innerHTML = '<i class="bx bx-file-blank" style="color:#666;font-size:2rem"></i>';
-            }
+        dotsEl.style.display = 'flex';
+        stops.forEach((stopIdx, pageIdx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cert-dot' + (pageIdx === 0 ? ' active' : '');
+            btn.setAttribute('aria-label', `Slide ${pageIdx + 1}`);
+            btn.addEventListener('click', () => goTo(stopIdx));
+            dotsEl.appendChild(btn);
         });
     }
 
-    // Build dot indicators
-    function buildDots() {
-        dotsEl.innerHTML = '';
-        const pages = maxIndex() + 1;
-        for (let i = 0; i < pages; i++) {
-            const btn = document.createElement('button');
-            btn.className = 'cert-dot' + (i === 0 ? ' active' : '');
-            btn.setAttribute('aria-label', `Slide ${i + 1}`);
-            btn.addEventListener('click', () => goTo(i));
-            dotsEl.appendChild(btn);
-        }
-    }
+    prevBtn.addEventListener('click', () => stepSlide(-1));
+    nextBtn.addEventListener('click', () => stepSlide(1));
 
-    // Button events
-    prevBtn.addEventListener('click', () => goTo(current - 1));
-    nextBtn.addEventListener('click', () => goTo(current + 1));
-
-    // Keyboard
+    // Keyboard navigation when gallery is in view
     document.addEventListener('keydown', function (e) {
         const section = document.querySelector('.cert-carousel-section');
         if (!section) return;
         const rect = section.getBoundingClientRect();
         const inView = rect.top < window.innerHeight && rect.bottom > 0;
         if (!inView) return;
-        if (e.key === 'ArrowLeft') goTo(current - 1);
-        if (e.key === 'ArrowRight') goTo(current + 1);
+        if (e.key === 'ArrowLeft') stepSlide(-1);
+        if (e.key === 'ArrowRight') stepSlide(1);
     });
 
-    // Rebuild on resize
+    // Rebuild dots & realign slide offset cleanly on resize
     let resizeTimer;
     window.addEventListener('resize', function () {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(function () {
             buildDots();
-            goTo(Math.min(current, maxIndex()));
-        }, 200);
+            goTo(Math.min(current, maxIndex()), true);
+        }, 120);
     });
 
-    // Touch/swipe support
+    // Touch swipe support
     let touchStartX = 0;
-    track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    let touchStartY = 0;
+    track.addEventListener('touchstart', e => {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+    }, { passive: true });
     track.addEventListener('touchend', e => {
-        const diff = touchStartX - e.changedTouches[0].clientX;
-        if (Math.abs(diff) > 50) goTo(diff > 0 ? current + 1 : current - 1);
+        const dx = touchStartX - e.changedTouches[0].clientX;
+        const dy = touchStartY - e.changedTouches[0].clientY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+            stepSlide(dx > 0 ? 1 : -1);
+        }
+    }, { passive: true });
+
+    // Handle thumbnail fade-in smoothly and guarantee zero stuck loaders
+    track.querySelectorAll('.cert-thumb').forEach(img => {
+        const preview = img.closest('.cert-card__preview');
+        const markLoaded = () => {
+            img.classList.add('is-loaded');
+            if (preview) preview.classList.add('is-ready');
+        };
+        if (img.complete && img.naturalWidth > 0) {
+            markLoaded();
+        } else {
+            img.addEventListener('load', markLoaded, { once: true });
+            img.addEventListener('error', markLoaded, { once: true });
+        }
     });
 
-    // Lazy-init: render first set when section is visible
-    const observer = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) {
-            buildDots();
-            goTo(0);
-            observer.disconnect();
-        }
-    }, { threshold: 0.1 });
-
-    const section = document.querySelector('.cert-carousel-section');
-    if (section) observer.observe(section);
+    // Initialize slides & dots immediately so controls work without waiting for IntersectionObserver
+    buildDots();
+    goTo(0);
 
 })();
 
@@ -2057,13 +2140,463 @@ function initExperienceDuration() {
 
         let months = (endDate.getFullYear() - startDate.getFullYear()) * 12;
         months += endDate.getMonth() - startDate.getMonth();
-        
+
         // Include start month as month 1
         months += 1;
-        
+
         if (months <= 0) months = 1;
-        
+
         const suffix = " " + t.exp_month + (currentLang === 'en' && months > 1 ? 's' : '');
         el.textContent = months + suffix;
     });
 }
+
+// ===== 3D ELLIPTICAL ORBITAL BADGES (Hero Section — Fluid Harmonic Flow + Demo Cursor) =====
+function initHeroOrbit() {
+    const heroSection = document.querySelector('.hero');
+    const wrapper = document.querySelector('.hero__image-wrapper');
+    const badgesCtr = document.querySelector('.hero__badges');
+    const circle = document.querySelector('.hero__circle');
+    const orbitTrack = document.querySelector('.hero__orbit-track');
+    const nodeA = document.querySelector('.hero__orbit-node--a');
+    const nodeB = document.querySelector('.hero__orbit-node--b');
+    const demoCursor = document.querySelector('.hero__demo-cursor');
+    if (!wrapper || !badgesCtr || !circle) return;
+
+    const badges = Array.from(badgesCtr.querySelectorAll('.floating-badge'));
+    if (!badges.length) return;
+
+    // Visit order starting at IT Support -> Full Stack Web -> UI/UX -> DevOps -> Backend
+    const visitOrder = [1, 2, 3, 4, 0].filter(idx => idx < badges.length);
+    let badgeSizes = badges.map(b => ({ w: b.offsetWidth || 110, h: b.offsetHeight || 32 }));
+    window.addEventListener('resize', () => {
+        badgeSizes = badges.map(b => ({ w: b.offsetWidth || 110, h: b.offsetHeight || 32 }));
+    });
+
+    const startTime = performance.now();
+    const easeOutBack = t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+    const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+    const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+    let angle = -0.58;
+    let nodeAngle = 0.4;
+    let lastTime = performance.now();
+    let speed = 1;
+    let targetSpeed = 1;
+    let hoveredBadge = null;
+    let realMouseActive = false;
+    let realMouseLeaveAt = 0;
+
+    // Virtual cursor state (pure hover glide, never clicks)
+    let curX = 0;
+    let curY = 0;
+    let curOp = 0;
+    let cursorInitialized = false;
+    let demoElapsed = 0;
+    const demoStartDelay = 1.45;
+    const cycleDur = 3.1; // glide (0..0.85) + hover rest (0.85..2.20) + release (2.20..3.10)
+
+    // Gentle damped mouse parallax across hero
+    let targetMx = 0, targetMy = 0, mx = 0, my = 0;
+    if (heroSection) {
+        heroSection.addEventListener('mousemove', (e) => {
+            const rect = wrapper.getBoundingClientRect();
+            const nx = (e.clientX - (rect.left + rect.width / 2)) / Math.max(rect.width, 320);
+            const ny = (e.clientY - (rect.top + rect.height / 2)) / Math.max(rect.height, 320);
+            targetMx = Math.max(-1, Math.min(1, nx));
+            targetMy = Math.max(-1, Math.min(1, ny));
+        }, { passive: true });
+        heroSection.addEventListener('mouseleave', () => {
+            targetMx = 0;
+            targetMy = 0;
+        });
+    }
+
+    wrapper.addEventListener('mouseenter', () => {
+        realMouseActive = true;
+        if (!hoveredBadge) targetSpeed = 0.2;
+    });
+    wrapper.addEventListener('mouseleave', () => {
+        realMouseActive = false;
+        realMouseLeaveAt = performance.now();
+        hoveredBadge = null;
+        targetSpeed = 1;
+    });
+    badges.forEach(b => {
+        b.addEventListener('mouseenter', () => {
+            realMouseActive = true;
+            hoveredBadge = b;
+            targetSpeed = 0;
+        });
+        b.addEventListener('mouseleave', () => {
+            hoveredBadge = null;
+            targetSpeed = wrapper.matches(':hover') ? 0.2 : 1;
+        });
+    });
+
+    const renderFrame = (now) => {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        badgesCtr.classList.add('is-orbiting');
+
+        const isMobile = window.innerWidth <= 768;
+        const isTablet = !isMobile && window.innerWidth <= 992;
+        const elapsed = (now - startTime) / 1000;
+
+        // Determine if animated demo cursor is active (yields when real pointer is interacting)
+        const realCooldownOk = !realMouseActive && (realMouseLeaveAt === 0 || (now - realMouseLeaveAt) > 1200);
+        const demoEnabled = demoCursor && elapsed > demoStartDelay && realCooldownOk;
+
+        let activeDemoBadgeIdx = -1;
+        let isDemoHovering = false;
+        let demoHoverStrength = 0;
+        let demoVisitStep = 0;
+        let demoPhaseT = 0;
+
+        if (demoEnabled) {
+            demoElapsed += dt;
+            demoVisitStep = Math.floor(demoElapsed / cycleDur);
+            demoPhaseT = demoElapsed % cycleDur;
+            const targetIdx = visitOrder[demoVisitStep % visitOrder.length];
+
+            if (demoPhaseT >= 0.85 && demoPhaseT <= 2.25) {
+                activeDemoBadgeIdx = targetIdx;
+                isDemoHovering = true;
+                demoHoverStrength = demoPhaseT < 1.05
+                    ? easeOutCubic((demoPhaseT - 0.85) / 0.2)
+                    : (demoPhaseT > 2.05 ? 1 - easeOutCubic((demoPhaseT - 2.05) / 0.2) : 1);
+            } else {
+                activeDemoBadgeIdx = targetIdx;
+            }
+        }
+
+        // Orbit speed gently slows when real cursor hovers OR demo cursor pauses over a pill
+        const desiredSpeed = hoveredBadge
+            ? 0
+            : (realMouseActive ? 0.2 : (isDemoHovering ? 0.06 : 1));
+        speed += (desiredSpeed - speed) * 0.06;
+        mx += (targetMx - mx) * 0.06;
+        my += (targetMy - my) * 0.06;
+
+        const flowMod = 1 + 0.14 * Math.sin(elapsed * 0.42);
+        angle += dt * 0.28 * speed * flowMod;
+        nodeAngle -= dt * 0.22 * (0.35 + 0.65 * speed);
+
+        // Compute calibrated bounds across desktop, tablet, and mobile
+        const wW = wrapper.clientWidth || (isMobile ? 340 : (isTablet ? 420 : 500));
+        const circleR = (circle.offsetHeight || (isMobile ? 150 : (isTablet ? 240 : 280))) / 2;
+        const circleCy = (circle.offsetTop + circleR) || (isMobile ? 181 : (isTablet ? 245 : 290));
+
+        const wRect = wrapper.getBoundingClientRect();
+        const vh = document.documentElement.clientHeight || window.innerHeight;
+        const topEdgeY = isMobile ? 12 : (isTablet ? 3 : 1);
+        const maxBottomVp = isMobile
+            ? (circleCy + circleR + 18)
+            : Math.max(circleCy + circleR - 6, vh - wRect.top - 26);
+        const bottomEdgeY = Math.min(circleCy + circleR + 14, maxBottomVp);
+
+        const baseCx = wW / 2;
+        const baseCy = (topEdgeY + bottomEdgeY) / 2;
+        const ry = Math.max(circleR + (isMobile ? 24 : 36), (bottomEdgeY - topEdgeY) / 2);
+
+        const badgeHalfW = isMobile ? 52 : (isTablet ? 68 : 78);
+        const vw = document.documentElement.clientWidth || window.innerWidth;
+        const marginPad = isMobile ? 8 : 14;
+        const safeRight = vw - (wRect.left + baseCx) - badgeHalfW - marginPad;
+        const safeLeft = (wRect.left + baseCx) - badgeHalfW - marginPad;
+        const preferredRx = isMobile ? (circleR + 48) : (isTablet ? (circleR + 68) : (circleR + 74));
+        const minRx = circleR + (isMobile ? 16 : 26);
+        const rx = Math.max(minRx, Math.min(
+            preferredRx,
+            safeRight > minRx ? safeRight : preferredRx,
+            safeLeft > minRx ? safeLeft : preferredRx
+        ));
+
+        const pMul = isMobile ? 0 : 1;
+        const cx = baseCx + mx * 6.5 * pMul;
+        const cy = baseCy + my * 4.5 * pMul;
+
+        if (orbitTrack) {
+            const trackCx = baseCx - mx * 3.0 * pMul;
+            const trackCy = baseCy - my * 2.0 * pMul;
+            orbitTrack.classList.add('is-synced');
+            orbitTrack.style.width = `${(rx * 2).toFixed(1)}px`;
+            orbitTrack.style.height = `${(ry * 2).toFixed(1)}px`;
+            orbitTrack.style.transform = `translate3d(${trackCx.toFixed(2)}px, ${trackCy.toFixed(2)}px, 0) translate(-50%, -50%)`;
+
+            const insetPad = isMobile ? 10 : 16;
+            const innerRx = Math.max(32, rx - insetPad);
+            const innerRy = Math.max(32, ry - insetPad);
+            const fadeInTrack = Math.min(1, elapsed / 0.8);
+            [
+                [nodeA, nodeAngle, 0.85],
+                [nodeB, nodeAngle + Math.PI, 0.55]
+            ].forEach(([node, na, baseOp]) => {
+                if (!node) return;
+                const nx = rx + Math.cos(na) * innerRx;
+                const ny = ry + Math.sin(na) * innerRy;
+                node.style.transform = `translate3d(${nx.toFixed(2)}px, ${ny.toFixed(2)}px, 0) translate(-50%, -50%)`;
+                node.style.opacity = (fadeInTrack * baseOp).toFixed(2);
+            });
+        }
+
+        const angleStep = (Math.PI * 2) / badges.length;
+        const waveScale = isMobile ? 0.52 : 1;
+        const badgePositions = [];
+
+        badges.forEach((badge, i) => {
+            const delay = 0.06 + i * 0.10;
+            const rawT = Math.min(Math.max((elapsed - delay) / 1.05, 0), 1);
+            const spring = easeOutBack(rawT);
+            const smoothT = easeOutCubic(rawT);
+            const sweep = (1 - smoothT) * 1.45;
+            const radiusMix = 0.14 + 0.86 * spring;
+
+            const harmonicMix = smoothT * speed;
+            const phaseDrift = Math.sin(elapsed * 0.55 + i * 1.35) * 0.095 * harmonicMix;
+            const a = angle + i * angleStep + phaseDrift - sweep;
+
+            const cosA = Math.cos(a);
+            const sinA = Math.sin(a);
+
+            const radialWave = Math.sin(elapsed * 0.95 + i * 1.7) * 4.5 * waveScale * harmonicMix;
+            const vertRaw = Math.cos(elapsed * 1.15 + i * 2.1) * 5.0 * waveScale * harmonicMix;
+            const topGuard = sinA < -0.55 && vertRaw > 0 ? (1 + (sinA + 0.55) * 1.6) : 1;
+            const vertWave = vertRaw * Math.max(0.15, topGuard);
+
+            const bx = cx + cosA * (rx * radiusMix + radialWave);
+            const by = cy + sinA * (ry * radiusMix) + vertWave;
+            badgePositions[i] = { bx, by };
+
+            const isRealHov = badge === hoveredBadge;
+            const isDemoHov = demoEnabled && isDemoHovering && i === activeDemoBadgeIdx;
+            const depthScale = isMobile
+                ? (0.94 + (sinA + 1) * 0.045)
+                : (0.92 + (sinA + 1) * 0.06);
+            const baseScale = (0.28 + 0.72 * spring) * depthScale;
+            const hoverBoost = isRealHov ? 1.13 : (isDemoHov ? baseScale + (1.12 - baseScale) * demoHoverStrength : baseScale);
+            const scale = isRealHov ? 1.13 : hoverBoost;
+            const opacity = rawT <= 0.02 ? 0 : Math.min(1, rawT * 2.1) * ((isRealHov || isDemoHov) ? 1 : (0.93 + (sinA + 1) * 0.035));
+
+            badge.classList.toggle('is-front', isRealHov || isDemoHov || sinA > 0.15);
+            badge.classList.toggle('is-demo-hover', isDemoHov);
+            badge.style.transform = `translate3d(${bx.toFixed(2)}px, ${by.toFixed(2)}px, 0) scale(${scale.toFixed(4)}) translate(-50%, -50%)`;
+            badge.style.opacity = opacity.toFixed(3);
+            badge.style.filter = rawT < 0.98 ? `blur(${((1 - smoothT) * 3.5).toFixed(2)}px)` : '';
+            badge.style.zIndex = String(isRealHov || isDemoHov ? 12 : 8);
+        });
+
+        // Position non-clicking animated virtual arrow cursor smoothly over active badge rim
+        if (demoCursor) {
+            if (!demoEnabled || activeDemoBadgeIdx < 0) {
+                curOp += (0 - curOp) * 0.14;
+                demoCursor.style.opacity = curOp.toFixed(3);
+            } else {
+                const pos = badgePositions[activeDemoBadgeIdx];
+                const sz = badgeSizes[activeDemoBadgeIdx] || { w: 100, h: 32 };
+                // Point gently at lower-right edge of the badge pill without obscuring label text
+                const targetTipX = pos.bx + sz.w * 0.26;
+                const targetTipY = pos.by + sz.h * 0.34;
+
+                if (!cursorInitialized) {
+                    cursorInitialized = true;
+                    curX = cx + rx * 0.85;
+                    curY = cy + ry * 0.85;
+                }
+
+                // During release (2.25..3.1), pull smoothly slightly away along outer arc before gliding to next badge
+                let goalX = targetTipX;
+                let goalY = targetTipY;
+                if (demoPhaseT > 2.25) {
+                    const relT = easeInOutCubic((demoPhaseT - 2.25) / (cycleDur - 2.25));
+                    const nextIdx = visitOrder[(demoVisitStep + 1) % visitOrder.length];
+                    const nextPos = badgePositions[nextIdx];
+                    const nextSz = badgeSizes[nextIdx] || { w: 100, h: 32 };
+                    goalX = targetTipX + (nextPos.bx + nextSz.w * 0.26 - targetTipX) * relT * 0.45;
+                    goalY = targetTipY + (nextPos.by + nextSz.h * 0.34 - targetTipY) * relT * 0.45;
+                } else if (isDemoHovering) {
+                    // Subtle lifelike hand float while resting on pill (never clicks)
+                    goalX += Math.sin(elapsed * 2.4) * 1.4;
+                    goalY += Math.cos(elapsed * 2.1) * 1.4;
+                }
+
+                const followEase = demoPhaseT < 0.85 ? 0.12 : 0.2;
+                curX += (goalX - curX) * followEase;
+                curY += (goalY - curY) * followEase;
+                curOp += (0.95 - curOp) * 0.12;
+
+                demoCursor.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0)`;
+                demoCursor.style.opacity = curOp.toFixed(3);
+            }
+        }
+
+        requestAnimationFrame(renderFrame);
+    };
+
+    requestAnimationFrame(renderFrame);
+}
+
+/* ===== TIMELINE SCROLL PROGRESS LINE ===== */
+function initTimelineProgress() {
+    const timeline = document.querySelector('.timeline');
+    const progressBar = document.getElementById('timelineProgress');
+    if (!timeline || !progressBar) return;
+
+    const dots = Array.from(timeline.querySelectorAll('.timeline__item .timeline__dot'));
+    if (dots.length === 0) return;
+
+    let metrics = {
+        startY: 0,
+        endY: 1,
+        span: 1,
+        lineX: 0,
+        dotYs: []
+    };
+
+    let targetProgress = 0;
+    let renderedProgress = 0;
+    let entered = false;
+    let rafId = null;
+
+    const measureGeometry = () => {
+        const tlRect = timeline.getBoundingClientRect();
+        if (tlRect.height <= 0 || tlRect.width <= 0) return;
+
+        const dotMetrics = dots.map((dot) => {
+            const r = dot.getBoundingClientRect();
+            return {
+                x: r.left - tlRect.left + r.width / 2,
+                y: r.top - tlRect.top + r.height / 2
+            };
+        });
+
+        const startY = dotMetrics[0].y;
+        const endY = dotMetrics[dotMetrics.length - 1].y;
+        const span = Math.max(1, endY - startY);
+        const lineX = dotMetrics[0].x;
+        const bottomGap = Math.max(0, tlRect.height - endY);
+
+        metrics = {
+            startY,
+            endY,
+            span,
+            lineX,
+            dotYs: dotMetrics.map((m) => m.y)
+        };
+
+        timeline.style.setProperty('--tl-top', `${startY.toFixed(1)}px`);
+        timeline.style.setProperty('--tl-bottom', `${bottomGap.toFixed(1)}px`);
+        timeline.style.setProperty('--tl-x', `${lineX.toFixed(1)}px`);
+
+        progressBar.style.top = `${startY.toFixed(1)}px`;
+        progressBar.style.left = `${lineX.toFixed(1)}px`;
+    };
+
+    const updateTarget = () => {
+        const tlRect = timeline.getBoundingClientRect();
+        const vpH = window.innerHeight || 800;
+        const pointerY = vpH * 0.62 - tlRect.top;
+
+        entered = pointerY >= metrics.startY - 6;
+
+        let raw = (pointerY - metrics.startY) / metrics.span;
+        if (!entered) {
+            raw = 0;
+        } else {
+            const doc = document.documentElement;
+            const atBottom = window.scrollY + vpH >= doc.scrollHeight - 20;
+            if (atBottom && tlRect.bottom <= vpH + 120) {
+                raw = 1;
+            }
+        }
+
+        targetProgress = Math.max(0, Math.min(1, raw));
+    };
+
+    const applyVisuals = () => {
+        const fillH = metrics.span * renderedProgress;
+        const tipY = metrics.startY + fillH;
+        const active = entered || renderedProgress > 0.005;
+
+        progressBar.style.height = `${Math.max(0, fillH).toFixed(1)}px`;
+        progressBar.classList.toggle('is-active', active);
+        progressBar.classList.toggle('is-complete', renderedProgress >= 0.995);
+
+        let lastReachedIdx = -1;
+        metrics.dotYs.forEach((dotY, idx) => {
+            const isFirst = idx === 0 && active;
+            const isReached = active && (isFirst || dotY <= tipY + 10);
+            if (isReached) lastReachedIdx = idx;
+
+            dots[idx].classList.toggle('is-reached', isReached);
+            dots[idx].classList.toggle('is-dimmed', !isReached);
+        });
+
+        dots.forEach((dot, idx) => {
+            dot.classList.toggle('is-current', idx === lastReachedIdx && lastReachedIdx >= 0);
+        });
+    };
+
+    const step = () => {
+        rafId = null;
+        const diff = targetProgress - renderedProgress;
+        if (Math.abs(diff) < 0.001) {
+            renderedProgress = targetProgress;
+            applyVisuals();
+            return;
+        }
+
+        renderedProgress += diff * 0.16;
+        applyVisuals();
+        rafId = requestAnimationFrame(step);
+    };
+
+    const scheduleTick = (immediate) => {
+        updateTarget();
+        if (immediate) {
+            renderedProgress = targetProgress;
+            applyVisuals();
+            return;
+        }
+        if (!rafId) {
+            rafId = requestAnimationFrame(step);
+        }
+    };
+
+    measureGeometry();
+    scheduleTick(true);
+
+    let scrollRaf = null;
+    window.addEventListener('scroll', () => {
+        if (scrollRaf) return;
+        scrollRaf = requestAnimationFrame(() => {
+            scrollRaf = null;
+            scheduleTick(false);
+        });
+    }, { passive: true });
+
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            measureGeometry();
+            scheduleTick(true);
+        }, 60);
+    }, { passive: true });
+
+    window.addEventListener('load', () => {
+        measureGeometry();
+        scheduleTick(true);
+    }, { once: true });
+
+    if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => {
+            measureGeometry();
+            scheduleTick(false);
+        });
+        ro.observe(timeline);
+    }
+}
+
+
